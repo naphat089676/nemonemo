@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nemo Bloom Quest</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="app">
+      <section class="game-shell" aria-label="เกมดอกไม้ให้นีโม่">
+        <header class="topbar">
+          <div class="title-block">
+            <p class="eyebrow" id="stageLabel">เกม 1 / 3</p>
+            <h1 id="stageTitle">Bloom Quest</h1>
+            <div class="steps" aria-hidden="true">
+              <span class="step active"></span>
+              <span class="step"></span>
+              <span class="step"></span>
+            </div>
+          </div>
+
+          <div class="hud" aria-label="สถานะเกม">
+            <div class="hud-box">
+              <small>เก็บได้</small>
+              <strong><span id="score">0</span><em id="target">/ 8</em></strong>
+            </div>
+            <div class="hud-box timer">
+              <small>เวลา</small>
+              <strong><span id="time">22</span><em>วิ</em></strong>
+            </div>
+          </div>
+        </header>
+
+        <div class="field-wrap">
+          <canvas id="game" width="960" height="600" aria-label="พื้นที่เล่นเกม"></canvas>
+
+          <div class="overlay" id="startOverlay">
+            <div class="panel intro-panel">
+              <p id="overlayText">ถึงนีโม่~ ลองเล่นดู~~</p>
+              <button id="mainButton" type="button">เริ่มเกม</button>
+            </div>
+          </div>
+
+          <div class="overlay hidden" id="finishOverlay">
+            <div class="panel flower-panel">
+              <canvas id="finalBouquet" class="final-bouquet-canvas" width="360" height="380" aria-label="ช่อดอกไม้ที่จัดให้นีโม่"></canvas>
+              <svg class="final-bouquet" viewBox="0 0 320 340" role="img" aria-label="ช่อดอกไม้">
+                <g stroke="#3f9b73" stroke-width="7" stroke-linecap="round">
+                  <path d="M160 246 L84 96" />
+                  <path d="M160 246 L122 58" />
+                  <path d="M160 246 L160 42" />
+                  <path d="M160 246 L198 62" />
+                  <path d="M160 246 L238 96" />
+                  <path d="M160 246 L112 138" />
+                  <path d="M160 246 L212 138" />
+                </g>
+                <g fill="#5bb486" opacity="0.96">
+                  <ellipse cx="105" cy="160" rx="17" ry="42" transform="rotate(-48 105 160)" />
+                  <ellipse cx="214" cy="162" rx="17" ry="42" transform="rotate(48 214 162)" />
+                  <ellipse cx="143" cy="182" rx="15" ry="36" transform="rotate(-24 143 182)" />
+                  <ellipse cx="179" cy="184" rx="15" ry="36" transform="rotate(24 179 184)" />
+                </g>
+                <g>
+                  <g transform="translate(82 96)">
+                    <circle r="18" fill="#f45f91" cx="0" cy="-24" /><circle r="18" fill="#f45f91" cx="23" cy="-8" /><circle r="18" fill="#f45f91" cx="14" cy="19" /><circle r="18" fill="#f45f91" cx="-14" cy="19" /><circle r="18" fill="#f45f91" cx="-23" cy="-8" /><circle r="11" fill="#ffd66e" />
+                  </g>
+                  <g transform="translate(160 54) scale(1.08)">
+                    <circle r="18" fill="#ffd66e" cx="0" cy="-24" /><circle r="18" fill="#ffd66e" cx="23" cy="-8" /><circle r="18" fill="#ffd66e" cx="14" cy="19" /><circle r="18" fill="#ffd66e" cx="-14" cy="19" /><circle r="18" fill="#ffd66e" cx="-23" cy="-8" /><circle r="11" fill="#f4a43f" />
+                  </g>
+                  <g transform="translate(238 96)">
+                    <circle r="18" fill="#8b68df" cx="0" cy="-24" /><circle r="18" fill="#8b68df" cx="23" cy="-8" /><circle r="18" fill="#8b68df" cx="14" cy="19" /><circle r="18" fill="#8b68df" cx="-14" cy="19" /><circle r="18" fill="#8b68df" cx="-23" cy="-8" /><circle r="11" fill="#ffd66e" />
+                  </g>
+                  <g transform="translate(116 144) scale(.92)">
+                    <circle r="18" fill="#fff" cx="0" cy="-24" /><circle r="18" fill="#fff" cx="23" cy="-8" /><circle r="18" fill="#fff" cx="14" cy="19" /><circle r="18" fill="#fff" cx="-14" cy="19" /><circle r="18" fill="#fff" cx="-23" cy="-8" /><circle r="10" fill="#ffd66e" />
+                  </g>
+                  <g transform="translate(206 146) scale(.94)">
+                    <circle r="18" fill="#ff9a6a" cx="0" cy="-24" /><circle r="18" fill="#ff9a6a" cx="23" cy="-8" /><circle r="18" fill="#ff9a6a" cx="14" cy="19" /><circle r="18" fill="#ff9a6a" cx="-14" cy="19" /><circle r="18" fill="#ff9a6a" cx="-23" cy="-8" /><circle r="10" fill="#ffd66e" />
+                  </g>
+                  <g transform="translate(160 124) scale(.9)">
+                    <circle r="18" fill="#ff8fbd" cx="0" cy="-24" /><circle r="18" fill="#ff8fbd" cx="23" cy="-8" /><circle r="18" fill="#ff8fbd" cx="14" cy="19" /><circle r="18" fill="#ff8fbd" cx="-14" cy="19" /><circle r="18" fill="#ff8fbd" cx="-23" cy="-8" /><circle r="10" fill="#ffd66e" />
+                  </g>
+                </g>
+                <path d="M78 184 Q160 226 242 184 L210 318 Q160 338 110 318 Z" fill="#ffe2ee" />
+                <path d="M78 184 Q120 238 160 252 Q200 238 242 184 L210 318 Q160 338 110 318 Z" fill="#fff8fb" opacity=".94" />
+                <path d="M100 214 Q160 252 220 214" fill="none" stroke="#f3a6c3" stroke-width="4" />
+                <g transform="translate(160 242)">
+                  <path d="M0 0 C-24 -28 -72 -16 -80 16 C-38 21 -18 16 0 0Z" fill="#c23378" />
+                  <path d="M0 0 C24 -28 72 -16 80 16 C38 21 18 16 0 0Z" fill="#c23378" />
+                  <circle r="15" fill="#a92f68" />
+                </g>
+              </svg>
+              <h2>ช่อดอกไม้ให้นีโม่</h2>
+              <p>นี่คือช่อที่จัดไว้ในเกมเมื่อกี้เลย</p>
+              <button id="restartButton" type="button">เล่นอีกครั้ง</button>
+            </div>
+          </div>
+        </div>
+
+        <footer class="controls">
+          <span id="hint">ลากตะกร้าหรือใช้ปุ่มลูกศรซ้ายขวา</span>
+          <div class="control-actions">
+            <button id="confirmButton" class="hidden" type="button">ตกลง</button>
+            <button id="resetButton" type="button">รีเซ็ต</button>
+          </div>
+        </footer>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
